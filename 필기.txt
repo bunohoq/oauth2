@@ -1,0 +1,126 @@
+프로젝트 생성
+- Name: "oauth2"
+- Language: Java
+- Type: Gradle - Groovy
+- Group: "com.test"
+- Artifact: "oauth2"
+- Package name: "com.test.oauth2"
+- Java: 17
+- Packaging: jar
+- Dependencies:
+	- Spring Web
+	- Lombok
+	- Oracle Driver
+	- Thymeleaf
+	- Spring Boot DevTools
+	- Spring Data JPA
+	- Spring Security
+	- OAuth2 Client
+
+
+build.gradle
+- DB 주석
+
+application.yml
+
+
+파일 생성하기
+- "com.test.oauth2.controller" > "MainController.java"
+- templates > "index.html"
+            > "login.html"
+            > "member.html"
+            > "inc" > "header.html"
+- "com.test.oauth2.config" > "SecurityConfig.java"
+
+
+
+OAuth2
+- 사용자가 자신의 계정 정보(ID/비밀번호)를 직접 공유하지 않고도, 제3자 애플리케이션이 사용자의 특정 리소스에 접근할 수 있도록 권한을 부여하는 개방형 표준 프로토콜
+- 사이트 구축 > 인증 > 내가 인증(X), 다른 사람에게 인증을 위임(O)
+
+
+
+
+
+네이버
+{
+   "id": "hong"
+   "name": "홍길동"
+   "tel": "010"
+}
+
+카카오
+{
+   "id": "hong"
+   "name": "홍길동"
+   "tel": "010"
+}
+
+아마존
+{
+   "username": "hong"
+   "nick": "홍길동"
+    "address": "서울시"
+}
+
+
+로컬
+{
+    "id": ""
+    "name": ""
+    "address": ""
+}
+
+
+인증 필터가 동작하는 주소(관습)
+
+- 처음 요청하는 로그인 시도 URL
+    - OAuth2AuthorizationRequestRedirectFilter
+        - /oauth2/authorization/서비스명
+        - /oauth2/authorization/naver
+        - /oauth2/authorization/google
+
+- 인증 서버 > 코드를 반환받아 돌아오는 URL
+    - OAuth2LoginAuthenticationFilter
+        - /login/oauth2/code/서비스명
+        - /login/oauth2/code/naver
+        - /login/oauth2/code/google
+
+
+
+구글 > 소셜 로그인 신청하기
+- "google cloud console" 검색
+
+
+소셜 로그인 설정
+- application.yml
+
+
+OAuth2 작업
+- SecurityConfig > OAuth2 처리 추가
+- "com.test.oauth2.dto" > "UserDTO.java"
+                        > "CustomOAuth2User.java" //CustomUserDetails
+                        > "GoogleResponse.java"
+- "com.test.oauth2.repository" > "UserRepository.java"(I)
+- "com.test.oauth2.entity" > "User.java"       
+- "com.test.oauth2.service" > "CustomOAuth2UserService.java"
+          
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
